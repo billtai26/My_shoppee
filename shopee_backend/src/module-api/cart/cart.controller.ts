@@ -13,7 +13,10 @@ import { CartService } from './cart.service'
 import { AuthGuard } from 'src/common/guard/auth.guard'
 import { User } from 'src/common/decorators/user.decorator'
 import { AddToCartDto, UpdateCartItemDto } from './dto/cart.dto'
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger'
 
+@ApiTags('Cart API')
+@ApiBearerAuth('bearer')
 @Controller('cart')
 @UseGuards(AuthGuard)
 export class CartController {

@@ -116,8 +116,21 @@ export class OrderService {
           },
         },
         include: {
-          order_items: true,
           vouchers: true,
+          order_items: {
+            include: {
+              product_variants: {
+                select: {
+                  id: true,
+                  product_id: true,
+                  sku: true,
+                  color: true,
+                  size: true,
+                  price: true,
+                },
+              },
+            },
+          },
         },
       })
 

@@ -1,3 +1,4 @@
+import { ApiProperty } from '@nestjs/swagger'
 import {
   IsEmail,
   IsEnum,
@@ -33,6 +34,10 @@ export class RegisterDto {
 }
 
 export class LoginDto {
+  @ApiProperty({
+    example: 'user@example.com',
+    description: 'Địa chỉ email người dùng',
+  })
   @IsEmail()
   email: string
 
